@@ -121,6 +121,21 @@ deploys with working examples without re-running `ingest.py`.
   `took_ms`; the UI shows it next to the result count and in the inspector, so
   the cost of fanning out and re-fusing N legs is visible on every search.
 
+## Contributing a regression case
+
+SciFact is a Layer design-preview workload. It motivated the fuzzy surfacing
+change in Layer RFC 0057, building on RFC 0022 (hybrid fusion). Keep
+`server.py` and `src/worker.js` in sync with the Layer query API. Both proxies
+send one HybridText expression and return the gateway echo. Tokenization,
+ranking, fusion and fallback belong in the gateway. Keep credentials and the
+downloaded corpus out of Git.
+
+Report bugs and documentation problems in [Layer issues](https://github.com/hev/layer/issues)
+with a minimal reproduction and the affected behavior or page. Propose missing
+capabilities through a Layer RFC with a SciFact acceptance case. Leave scaling
+and placement to Layer. If demo health requires manual intervention, including
+for scheduling contention, record the shortfall in an issue or RFC.
+
 ## License
 
 [MIT](LICENSE).
